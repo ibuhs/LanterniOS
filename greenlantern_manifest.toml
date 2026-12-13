@@ -1,0 +1,211 @@
+template_dir = "templates"
+
+[project]
+name = "greenlantern"
+sdk_version = "0.13.1"
+game_root = "input"
+
+# Version 0.0.0.5, media 20E053E5. Every address below belongs to the executable whose hash is
+# pinned in disc-manifest.json.
+[entrypoint]
+file_path = "input/default.xex"
+out_directory_path = "generated/default"
+# C runtime setjmp/longjmp, found by their register save and restore (std r13,152(r3) /
+# ld r13,152(r7)) before the first run.
+setjmp_address = 0x82742560
+longjmp_address = 0x82742240
+
+# FMOD's file flags (file + 392). Its reading threads and its file thread change different bits of the
+# word with separate loads and stores, so one can bring back a bit the other has just cleared. Every
+# such store becomes an atomic change of the bits it meant to change (game_fixes.cpp).
+[[entrypoint.midasm_hook]]
+address = 0x82692770
+name = "GreenLanternFileFlags"
+registers = ["r11", "r9", "r3"]
+jump_address = 0x82692774
+
+[[entrypoint.midasm_hook]]
+address = 0x82692800
+name = "GreenLanternFileFlags"
+registers = ["r7", "r6", "r31"]
+jump_address = 0x82692804
+
+[[entrypoint.midasm_hook]]
+address = 0x82692A34
+name = "GreenLanternFileFlags"
+registers = ["r11", "r10", "r31"]
+jump_address = 0x82692A38
+
+[[entrypoint.midasm_hook]]
+address = 0x82692A54
+name = "GreenLanternFileFlagsHalfFilled"
+registers = ["r31", "r10"]
+jump_address = 0x82692A58
+
+[[entrypoint.midasm_hook]]
+address = 0x82692A88
+name = "GreenLanternFileFlags"
+registers = ["r11", "r10", "r31"]
+jump_address = 0x82692A8C
+
+[[entrypoint.midasm_hook]]
+address = 0x82692A94
+name = "GreenLanternFileFlags"
+registers = ["r9", "r8", "r31"]
+jump_address = 0x82692A98
+
+[[entrypoint.midasm_hook]]
+address = 0x82692B28
+name = "GreenLanternFileFlags"
+registers = ["r8", "r6", "r31"]
+jump_address = 0x82692B2C
+
+[[entrypoint.midasm_hook]]
+address = 0x82692B50
+name = "GreenLanternFileFlags"
+registers = ["r5", "r9", "r31"]
+jump_address = 0x82692B54
+
+[[entrypoint.midasm_hook]]
+address = 0x82692CDC
+name = "GreenLanternFileFlags"
+registers = ["r11", "r10", "r31"]
+jump_address = 0x82692CE0
+
+[[entrypoint.midasm_hook]]
+address = 0x82692D08
+name = "GreenLanternFileFlags"
+registers = ["r11", "r10", "r31"]
+jump_address = 0x82692D0C
+
+[[entrypoint.midasm_hook]]
+address = 0x82692D2C
+name = "GreenLanternFileFlags"
+registers = ["r11", "r10", "r31"]
+jump_address = 0x82692D30
+
+[[entrypoint.midasm_hook]]
+address = 0x82692D38
+name = "GreenLanternFileFlags"
+registers = ["r9", "r8", "r31"]
+jump_address = 0x82692D3C
+
+[[entrypoint.midasm_hook]]
+address = 0x82692E1C
+name = "GreenLanternFileFlags"
+registers = ["r11", "r10", "r31"]
+jump_address = 0x82692E20
+
+[[entrypoint.midasm_hook]]
+address = 0x82692E38
+name = "GreenLanternFileFlags"
+registers = ["r11", "r8", "r31"]
+jump_address = 0x82692E3C
+
+[[entrypoint.midasm_hook]]
+address = 0x82692EA0
+name = "GreenLanternFileFlags"
+registers = ["r9", "r8", "r31"]
+jump_address = 0x82692EA4
+
+[[entrypoint.midasm_hook]]
+address = 0x82692F28
+name = "GreenLanternFileFlagsReadStart"
+registers = ["r31"]
+jump_address = 0x82692F2C
+
+[[entrypoint.midasm_hook]]
+address = 0x8269304C
+name = "GreenLanternFileFlags"
+registers = ["r10", "r9", "r31"]
+jump_address = 0x82693050
+
+[[entrypoint.midasm_hook]]
+address = 0x82693658
+name = "GreenLanternFileFlags"
+registers = ["r11", "r10", "r31"]
+jump_address = 0x8269365C
+
+[[entrypoint.midasm_hook]]
+address = 0x826937F4
+name = "GreenLanternFileFlags"
+registers = ["r10", "r8", "r11"]
+jump_address = 0x826937F8
+
+[[entrypoint.midasm_hook]]
+address = 0x826939D4
+name = "GreenLanternFileFlags"
+registers = ["r7", "r5", "r31"]
+jump_address = 0x826939D8
+
+[[entrypoint.midasm_hook]]
+address = 0x82693BBC
+name = "GreenLanternFileFlags"
+registers = ["r11", "r10", "r31"]
+jump_address = 0x82693BC0
+
+[[entrypoint.midasm_hook]]
+address = 0x82693BDC
+name = "GreenLanternFileFlagsHalfFilled"
+registers = ["r31", "r10"]
+jump_address = 0x82693BE0
+
+[[entrypoint.midasm_hook]]
+address = 0x82693C0C
+name = "GreenLanternFileFlags"
+registers = ["r11", "r10", "r31"]
+jump_address = 0x82693C10
+
+[[entrypoint.midasm_hook]]
+address = 0x82693C18
+name = "GreenLanternFileFlags"
+registers = ["r9", "r8", "r31"]
+jump_address = 0x82693C1C
+
+[[entrypoint.midasm_hook]]
+address = 0x82693D1C
+name = "GreenLanternFileFlags"
+registers = ["r11", "r9", "r3"]
+jump_address = 0x82693D20
+
+[[entrypoint.midasm_hook]]
+address = 0x826944D0
+name = "GreenLanternFileFlags"
+registers = ["r11", "r10", "r31"]
+jump_address = 0x826944D4
+
+[[entrypoint.midasm_hook]]
+address = 0x826E8BD4
+name = "GreenLanternFileFlags"
+registers = ["r10", "r9", "r11"]
+jump_address = 0x826E8BD8
+
+[[entrypoint.midasm_hook]]
+address = 0x826E8BF4
+name = "GreenLanternFileFlags"
+registers = ["r10", "r9", "r11"]
+jump_address = 0x826E8BF8
+
+[[entrypoint.midasm_hook]]
+address = 0x826E9408
+name = "GreenLanternFileFlags"
+registers = ["r10", "r9", "r11"]
+jump_address = 0x826E940C
+
+[[entrypoint.midasm_hook]]
+address = 0x826E9718
+name = "GreenLanternFileFlags"
+registers = ["r10", "r9", "r11"]
+jump_address = 0x826E971C
+
+[[entrypoint.midasm_hook]]
+address = 0x826E9B7C
+name = "GreenLanternFileFlags"
+registers = ["r10", "r9", "r11"]
+jump_address = 0x826E9B80
+
+[[entrypoint.midasm_hook]]
+address = 0x826EFFE8
+name = "GreenLanternFileFlags"
+registers = ["r10", "r9", "r11"]
+jump_address = 0x826EFFEC

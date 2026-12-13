@@ -1,0 +1,13 @@
+{
+  "title": "Green Lantern: Rise of the Manhunters",
+  "title_id": "575207E9",
+  "version": "0.0.0.5",
+  "discs": {
+    "1": {
+      "media_id": "20E053E5",
+      "executables": {
+        "default.xex": "5a35def56a646cc10b5bca00dcf56d6754368cc263236d63d11dfa1c70159e60"
+      }
+    }
+  }
+}
