@@ -1,3 +1,4 @@
+#import "background_shaders.h"
 #import <Foundation/Foundation.h>
 
 #include <chrono>
@@ -30,7 +31,7 @@ std::vector<std::string> g_shader_store_seeding;
 class GreenLanternApp final : public rex::app::TitleApp {
  public:
   GreenLanternApp() : TitleApp("greenlantern", kPPCImageConfig) {
-    greenlantern::PreferSynchronousShaderCompilation();
+    greenlantern::ConfigureShaders(background_shaders::Enabled(greenlantern::kBackgroundByDefault));
   }
 
  protected:

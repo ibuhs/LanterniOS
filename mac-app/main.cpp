@@ -27,7 +27,9 @@ static void PreventAppNap() {
 class GreenLanternApp : public rex::app::TitleApp {
  public:
   GreenLanternApp() : TitleApp("greenlantern", kPPCImageConfig) {
-    greenlantern::PreferSynchronousShaderCompilation();
+    // GREENLANTERN_BACKGROUND_SHADERS=1 or 0 stands for the switch in the iOS app's settings.
+    const char* background = std::getenv("GREENLANTERN_BACKGROUND_SHADERS");
+    greenlantern::ConfigureShaders(background ? *background == '1' : greenlantern::kBackgroundByDefault);
   }
 
  protected:
